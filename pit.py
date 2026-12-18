@@ -1,25 +1,45 @@
-import sys
+#!/usr/bin/env python3
+import argparse
 from commands.init import init
 from commands.auth import register, login, logout
+from commands.add import add
+from commands.commit import commit
+from commands.status import status
 
 def main():
-    if len(sys.argv) < 2:
-        print("Uso: pit <comando>")
-        print("Comandos disponíveis: init, register, login, logout")
-        return
+    parser = argparse.ArgumentParser(prog="pit")
+    subparsers = parser.add_subparsers(dest="comando")
 
-    comando = sys.argv[1]
+    subparsers.add_parser("init")
+    subparsers.add_parser("register")
+    subparsers.add_parser("login")
+    subparsers.add_parser("logout")
+    subparsers.add_parser("status")
 
-    if comando == "init":
+    add_parser = subparsers.add_parser("add")
+    add_parser.add_argument("arquivo")
+
+    commit_parser = subparsers.add_parser("commit")
+    commit_parser.add_argument("-m", "--mensagem", required=True)
+
+    args = parser.parse_args()
+
+    if args.comando == "init":
         init()
-    elif comando == "register":
+    elif args.comando == "register":
         register()
-    elif comando == "login":
+    elif args.comando == "login":
         login()
-    elif comando == "logout":
+    elif args.comando == "logout":
         logout()
+    elif args.comando == "add":
+        add(args.arquivo)
+    elif args.comando == "commit":
+        commit(args.mensagem)
+    elif args.comando == "status":
+        status()
     else:
-        print(f"Comando '{comando}' não reconhecido.")
+        parser.print_help()
 
 if __name__ == "__main__":
     main()
