@@ -4,6 +4,7 @@ from commands.init import init
 from commands.auth import register, login, logout
 from commands.add import add
 from commands.commit import commit
+from commands.status import status
 
 def main():
     parser = argparse.ArgumentParser(prog="pit")
@@ -13,6 +14,7 @@ def main():
     subparsers.add_parser("register")
     subparsers.add_parser("login")
     subparsers.add_parser("logout")
+    subparsers.add_parser("status")
 
     add_parser = subparsers.add_parser("add")
     add_parser.add_argument("arquivo")
@@ -34,6 +36,8 @@ def main():
         add(args.arquivo)
     elif args.comando == "commit":
         commit(args.mensagem)
+    elif args.comando == "status":
+        status()
     else:
         parser.print_help()
 

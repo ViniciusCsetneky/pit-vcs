@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# repositório de teste criado pelo próprio pit
+.myvcs/
+exemplo.txt

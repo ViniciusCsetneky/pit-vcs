@@ -16,11 +16,15 @@ def commit(mensagem):
     commits = read_json("commits.json")
     parent = read_head() or None
 
+    parent_commit = next((c for c in commits if c["id"] == parent), None)
+    parent_files = parent_commit["files"] if parent_commit else {}
+    files = {**parent_files, **index}
+
     commit_data = {
         "parent": parent,
         "author": author,
         "message": mensagem,
-        "files": index,
+        "files": files,
         "timestamp": time.time(),
     }
     commit_id = hashlib.sha1(json.dumps(commit_data, sort_keys=True).encode()).hexdigest()
